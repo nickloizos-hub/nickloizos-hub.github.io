@@ -1,0 +1,11 @@
+# Search engines and AI search may read this site
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+Allow: /
+
+# Everyone else
+User-agent: *
+Allow: /
+
+Sitemap: https://nickloizos-hub.github.io/sitemap.xml
