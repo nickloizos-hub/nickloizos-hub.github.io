@@ -124,12 +124,13 @@
   var notice = d.createElement('dialog');
   notice.className = 'cn'; notice.setAttribute('aria-labelledby', 'cnh');
   notice.innerHTML = '<h2 id="cnh" tabindex="-1" autofocus>Privacy and cookies</h2>' +
-    '<p>This website belongs to Nikolaos (Nick) Loizos, Athens, Greece. Contact: nickloizos@outlook.com</p>' +
-    '<h3>What is recorded, only after Accept</h3><p>Visits and return visits, the website or link that led here, approximate location (country and city), device, browser and language, sections and articles opened, time spent and scrolling, words typed in the Library search, and clicks on the CV, email and LinkedIn links.</p>' +
-    '<h3>What is not recorded</h3><p>Names, email addresses and the content of emails. There is no advertising tracking.</p>' +
-    '<h3>Cookies</h3><p>Two cookies, _ga and _ga_BF62TQCTPV, hold a random number that recognises the browser for up to 12 months. The choice made here is saved in the browser for 12 months.</p>' +
-    '<h3>Who handles the data</h3><p>Google Analytics, also outside the European Union. Detailed records are kept for up to 14 months after the last visit. <a class="u" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this data</a></p>' +
-    '<h3>Your rights</h3><p>Consent can be withdrawn here at any time. Access to the data, or its deletion, can be requested by email. Complaints can be sent to the Hellenic Data Protection Authority.</p>' +
+    '<p><strong>Owner.</strong> Nikolaos (Nick) Loizos, Athens, Greece. nickloizos@outlook.com</p>' +
+    '<p><strong>Purpose.</strong> To understand how this website is used. The legal basis is consent. Refusing changes nothing on the website.</p>' +
+    '<p><strong>Recorded after Accept.</strong> Visits and their source, country and city, device and browser details, sections and articles opened, time spent, scrolling, Library searches, and clicks on the CV, email and LinkedIn links. A link sent with a CV or email may carry a company label, which shows that it was opened.</p>' +
+    '<p><strong>Not recorded.</strong> The website does not ask for names or email addresses. No advertising tracking.</p>' +
+    '<p><strong>Cookies.</strong> _ga and _ga_BF62TQCTPV hold a random number for up to 12 months. The choice made here is also saved for 12 months.</p>' +
+    '<p><strong>Recipient.</strong> Google Analytics. Data may be processed in the United States under <a class="u" href="https://business.safety.google/adsprocessorterms" target="_blank" rel="noopener">Google\'s data protection terms</a>. Detailed records are kept for up to 14 months after the last visit.</p>' +
+    '<p><strong>Rights.</strong> Withdraw consent here at any time. Earlier use stays lawful. Ask by email for access, correction, deletion, restriction or a copy of the data. Complaints go to the Hellenic Data Protection Authority, <a class="u" href="https://www.dpa.gr" target="_blank" rel="noopener">dpa.gr</a>.</p>' +
     '<p class="st2" aria-live="polite"></p><div class="ca"><button type="button" class="b" data-c="yes">Accept</button><button type="button" class="b" data-c="no">Reject</button><button type="button" class="b" data-c="close">Close</button></div>';
   d.body.appendChild(notice);
 
