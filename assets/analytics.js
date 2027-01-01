@@ -114,38 +114,33 @@
     }, 1500);
   });
 
-  /* ---------- banner and privacy notice ---------- */
+  /* ---------- banner and cookie settings. The privacy notice itself is in index.html ---------- */
   var banner = d.createElement('div');
   banner.className = 'cb'; banner.hidden = true;
-  banner.setAttribute('role', 'region'); banner.setAttribute('aria-label', 'Visitor statistics');
-  banner.innerHTML = '<div class="w"><p><strong>Visitor statistics.</strong> With your permission, this website uses Google Analytics to understand how it is used. No advertising. Nothing is recorded unless you accept. <button type="button" class="cl" data-c="open">Privacy notice</button></p><div class="ca"><button type="button" class="b" data-c="yes">Accept</button><button type="button" class="b" data-c="no">Reject</button></div></div>';
+  banner.setAttribute('role', 'region'); banner.setAttribute('aria-label', 'Cookies');
+  banner.innerHTML = '<div class="w"><p><strong>Statistics cookies.</strong> With your permission, this website uses Google Analytics cookies to understand how it is used. No advertising. No statistics are recorded unless you accept. <button type="button" class="cl" data-c="notice">Privacy notice</button></p><div class="ca"><button type="button" class="b" data-c="yes">Accept</button><button type="button" class="b" data-c="no">Reject</button></div></div>';
   $('.skip').after(banner);
 
-  var notice = d.createElement('dialog');
-  notice.className = 'cn'; notice.setAttribute('aria-labelledby', 'cnh');
-  notice.innerHTML = '<h2 id="cnh" tabindex="-1" autofocus>Privacy and cookies</h2>' +
-    '<p><strong>Owner.</strong> Nikolaos (Nick) Loizos, Athens, Greece. nickloizos@outlook.com</p>' +
-    '<p><strong>Purpose.</strong> To understand how this website is used. The legal basis is consent. Refusing changes nothing on the website.</p>' +
-    '<p><strong>Recorded after Accept.</strong> Visits and their source, country and city, device and browser details, sections and articles opened, time spent, scrolling, Library searches, and clicks on the CV, email and LinkedIn links. A link sent with a CV or email may carry a company label, which shows that it was opened.</p>' +
-    '<p><strong>Not recorded.</strong> The website does not ask for names or email addresses. No advertising tracking.</p>' +
-    '<p><strong>Cookies.</strong> _ga and _ga_BF62TQCTPV hold a random number for up to 12 months. The choice made here is also saved for 12 months.</p>' +
-    '<p><strong>Recipient.</strong> Google Analytics. Data may be processed in the United States under <a class="u" href="https://business.safety.google/adsprocessorterms" target="_blank" rel="noopener">Google\'s data protection terms</a>. Detailed records are kept for up to 14 months after the last visit.</p>' +
-    '<p><strong>Rights.</strong> Withdraw consent here at any time. Earlier use stays lawful. Ask by email for access, correction, deletion, restriction or a copy of the data. Complaints go to the Hellenic Data Protection Authority, <a class="u" href="https://www.dpa.gr" target="_blank" rel="noopener">dpa.gr</a>.</p>' +
+  var panel = d.createElement('dialog');
+  panel.className = 'cn'; panel.setAttribute('aria-labelledby', 'csh');
+  panel.innerHTML = '<h2 id="csh" tabindex="-1" autofocus>Cookie settings</h2>' +
+    '<p><strong>Necessary.</strong> Saves the choice made here for 12 months. Always on.</p>' +
+    '<p><strong>Statistics.</strong> Google Analytics, to understand how this website is used. Off unless accepted. <button type="button" class="cl" data-c="notice">Privacy notice</button></p>' +
     '<p class="st2" aria-live="polite"></p><div class="ca"><button type="button" class="b" data-c="yes">Accept</button><button type="button" class="b" data-c="no">Reject</button><button type="button" class="b" data-c="close">Close</button></div>';
-  d.body.appendChild(notice);
+  d.body.appendChild(panel);
 
   var foot = d.createElement('button');
-  foot.type = 'button'; foot.className = 'cl'; foot.dataset.c = 'open'; foot.textContent = 'Privacy and cookies';
-  $('.fl').prepend(foot);
+  foot.type = 'button'; foot.className = 'cl'; foot.dataset.c = 'open'; foot.textContent = 'Cookie settings';
+  $('#pvb').after(foot);
 
   function space() { d.body.style.paddingBottom = banner.hidden ? '' : banner.offsetHeight + 'px'; }
   function paint() {
     var c = read();
     banner.hidden = !!c;
-    notice.querySelector('.st2').textContent = 'Current choice: ' + (c === 'yes' ? 'accepted.' : c === 'no' ? 'rejected.' : 'none yet. Nothing is recorded.');
-    notice.querySelector('[data-c=yes]').hidden = c === 'yes';
-    notice.querySelector('[data-c=no]').textContent = c === 'yes' ? 'Withdraw consent' : 'Reject';
-    notice.querySelector('[data-c=no]').hidden = c === 'no';
+    panel.querySelector('.st2').textContent = 'Current choice: ' + (c === 'yes' ? 'accepted.' : c === 'no' ? 'rejected.' : 'none yet. No statistics are recorded.');
+    panel.querySelector('[data-c=yes]').hidden = c === 'yes';
+    panel.querySelector('[data-c=no]').textContent = c === 'yes' ? 'Withdraw consent' : 'Reject';
+    panel.querySelector('[data-c=no]').hidden = c === 'no';
     space();
   }
   function stop() {
@@ -158,8 +153,9 @@
     var b = e.target.closest && e.target.closest('[data-c]');
     if (!b || b.tagName !== 'BUTTON') return;
     var a = b.dataset.c;
-    if (a === 'open') { paint(); notice.showModal(); return; }
-    if (notice.open) notice.close();
+    if (a === 'open') { paint(); panel.showModal(); return; }
+    if (a === 'notice') { if (panel.open) panel.close(); $('#pvd').showModal(); return; }
+    if (panel.open) panel.close();
     if (a === 'close') return;
     save(a); paint();
     if (a === 'yes') start(); else if (started) stop();
