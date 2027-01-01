@@ -134,9 +134,9 @@
     '<p class="st2" aria-live="polite"></p><div class="ca"><button type="button" class="b" data-c="yes">Accept</button><button type="button" class="b" data-c="no">Reject</button><button type="button" class="b" data-c="close">Close</button></div>';
   d.body.appendChild(notice);
 
-  var foot = d.createElement('small');
-  foot.innerHTML = '<button type="button" class="cl" data-c="open">Privacy and cookies</button>';
-  $('footer p').appendChild(foot);
+  var foot = d.createElement('button');
+  foot.type = 'button'; foot.className = 'cl'; foot.dataset.c = 'open'; foot.textContent = 'Privacy and cookies';
+  $('.fl').prepend(foot);
 
   function space() { d.body.style.paddingBottom = banner.hidden ? '' : banner.offsetHeight + 'px'; }
   function paint() {
