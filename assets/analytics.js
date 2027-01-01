@@ -36,12 +36,13 @@
     var p = $('.page.on'), a = $('.dn a.on');
     return { id: p ? p.id : 'home', name: a ? a.textContent : 'Home' };
   }
-  // Only the three campaign labels of a tagged link are kept. Every other query string is dropped.
+  // Only a general source from this fixed list is kept. No company label and no other query string is ever sent.
   function campaign() {
     var q = new URLSearchParams(location.search), out = [];
-    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
-      var v = q.get(k);
-      if (v && /^[A-Za-z0-9 _.\-]{1,60}$/.test(v)) out.push(k + '=' + encodeURIComponent(v));
+    var allowed = { utm_source: ['cv', 'email', 'linkedin'], utm_medium: ['email', 'social', 'document'] };
+    Object.keys(allowed).forEach(function (k) {
+      var v = (q.get(k) || '').toLowerCase();
+      if (allowed[k].indexOf(v) > -1) out.push(k + '=' + v);
     });
     return out.length ? '?' + out.join('&') : '';
   }
